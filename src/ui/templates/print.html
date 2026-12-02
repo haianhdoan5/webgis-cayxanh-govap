@@ -1,0 +1,28 @@
+<div id="printModal" class="modal-overlay hidden">
+  <div class="modal-card modal-lg">
+    <div class="modal-header">
+      <h3>🖨️ Xuất ảnh &amp; In bản đồ báo cáo</h3>
+      <button id="btnClosePrint" class="btn-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="printTitleInput">Tiêu đề bản đồ báo cáo:</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="printTitleInput"
+            value="BẢN ĐỒ HIỆN TRẠNG CÂY XANH ĐÔ THỊ - QUẬN GÒ VẤP"
+          />
+          <button id="btnRegeneratePrint" class="btn-secondary">Cập nhật ảnh</button>
+        </div>
+      </div>
+      <div id="printPreviewWrap" class="print-preview-wrap">
+        <p class="print-loading">Đang kết xuất ảnh bản đồ...</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="btnDownloadPng" class="btn-primary">⬇️ Tải ảnh PNG</button>
+      <button id="btnBrowserPrint" class="btn-secondary">🖨️ In bản đồ (A4)</button>
+    </div>
+  </div>
+</div>

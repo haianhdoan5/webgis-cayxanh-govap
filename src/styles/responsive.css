@@ -1,0 +1,67 @@
+/* Responsive cho tablet & điện thoại (cán bộ hiện trường) */
+@media (max-width: 1080px) {
+  .role-badge {
+    display: none;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .btn-mobile-menu {
+    display: inline-block;
+  }
+  .brand h1 {
+    font-size: 14px;
+  }
+  .btn-header {
+    padding: 5px 7px;
+    font-size: 11.5px;
+  }
+  .sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 310px;
+    max-width: 86vw;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.mobile-closed {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 820px) {
+  .app-header {
+    height: auto;
+    min-height: 54px;
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .brand {
+    width: 100%;
+  }
+  .header-actions {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+  .sidebar {
+    flex-shrink: 0;
+  }
+  .table-panel {
+    height: 180px;
+  }
+  .stats-toolbar-actions {
+    flex-wrap: wrap;
+  }
+  .modal-overlay {
+    padding: 8px;
+  }
+}

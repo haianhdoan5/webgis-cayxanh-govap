@@ -1,0 +1,65 @@
+/* Khu vực phải: Bản đồ + Bảng thuộc tính */
+.workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.map-wrapper {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  min-height: 0;
+}
+
+#viewDiv {
+  height: 100%;
+  width: 100%;
+}
+
+#viewDiv.drawing-cursor {
+  cursor: crosshair !important;
+}
+
+.map-float-btn {
+  position: absolute;
+  top: 132px;
+  left: 15px;
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.map-float-btn:hover {
+  background: #f1f5f9;
+}
+
+.table-panel {
+  height: 240px;
+  width: 100%;
+  border-top: 2px solid #2e7d32;
+  background: #ffffff;
+  transition: height 0.25s ease;
+}
+
+.table-panel.hidden {
+  height: 0;
+  border-top: none;
+  overflow: hidden;
+}
+
+#tableDiv {
+  height: 100%;
+  width: 100%;
+}

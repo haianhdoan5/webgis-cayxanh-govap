@@ -1,20 +1,63 @@
-# WebGIS Quản Lý Cây Xanh Đô Thị - Quận Gò Vấp
+# WebGIS quản lý cây xanh Gò Vấp
 
-Ứng dụng WebGIS phục vụ công tác quản lý, tra cứu và theo dõi hiện trạng hệ thống cây xanh đô thị trên địa bàn Quận Gò Vấp, TP.HCM.
+Ứng dụng tra cứu, cập nhật, ghi nhận chăm sóc và thống kê cây xanh bằng ArcGIS Enterprise. Mã nguồn được chia theo chức năng; bắt đầu đọc ở `src/main.js` rồi `src/app.js`.
 
-## Công nghệ sử dụng
-- **Frontend Bundler:** Vite (Vanilla JavaScript ES Modules)
-- **Bản đồ & GIS SDK:** ArcGIS Maps SDK for JavaScript (`@arcgis/core` v4.x)
-- **Biểu đồ thống kê:** Chart.js
-- **Dịch vụ GIS Backend:** ArcGIS Enterprise (`hcmgis.esrivn.net`) - Hosted Feature Service `CayXanh_GoVap_HaiAnh`
+## Chạy tại máy cá nhân
 
-## Cấu trúc 4 lớp dữ liệu tích hợp
-1. `CayXanh` (Point - Layer 0): Cây xanh đô thị kèm hình ảnh hiện trường (Attachments) và bảng quan hệ `LichSuChamSoc`.
-2. `TuyenDuong` (Polyline - Layer 1): Mạng lưới tuyến đường giao thông Quận Gò Vấp.
-3. `CongVien` (Polygon - Layer 2): Ranh giới các công viên, mảng xanh.
-4. `RanhGioiPhuong` (Polygon - Layer 3): Ranh giới hành chính các phường thuộc Quận Gò Vấp.
+Yêu cầu Node.js `^20.19.0`, `^22.13.0` hoặc `>=24.0.0` (tương thích cả Vite và ESLint). Dùng một phiên bản Node LTS tương thích. Các phiên bản chính trong `package-lock.json`: Vite 8.3.5, ArcGIS Maps SDK 5.1.27, Chart.js 4.6.1.
 
-## Hướng dẫn cài đặt và chạy dự án
 ```bash
-npm install
+npm ci
+npm test
 npm run dev
+```
+
+Mở địa chỉ Vite in trong terminal, thông thường `http://localhost:5173`.
+
+Muốn đổi dịch vụ, sao chép `.env.example` thành `.env.local`, sửa URL rồi khởi động lại Vite. Không bắt buộc tạo `.env.local` nếu dùng các URL mặc định.
+
+**Dịch vụ mặc định hiện yêu cầu token ở lần kiểm tra ngày 02/12/2026.** Trang vẫn mở và thông báo việc dữ liệu chưa được chia sẻ công khai. Đăng nhập bằng tài khoản Portal có quyền truy cập để thử dữ liệu. Không gửi mật khẩu hoặc token lên GitHub.
+
+## Cấu hình nguồn dữ liệu
+
+| Biến                    | Ý nghĩa                                                      |
+| ----------------------- | ------------------------------------------------------------ |
+| `VITE_PORTAL_URL`       | Portal dùng để xác thực                                      |
+| `VITE_READ_SERVICE_URL` | Feature Service/view chỉ đọc cho người dân                   |
+| `VITE_EDIT_SERVICE_URL` | Feature Service dành cho cán bộ                              |
+| `VITE_TREE_LAYER_ID`    | ID lớp cây, mặc định 0                                       |
+| `VITE_CARE_TABLE_ID`    | ID bảng chăm sóc, mặc định 4                                 |
+| `VITE_BASE_PATH`        | `/` ở gốc website; `/webgis/` nếu chạy trong thư mục con IIS |
+
+Hai nguồn cần cùng schema và ID lớp tương ứng (các lớp nền hiện là 1, 2, 3). Nguồn công khai có thể không cho đọc nhật ký; ứng dụng vẫn cho xem cây nếu lớp cây đọc được. Nếu xuất bản view có ID khác, chỉnh cấu hình/ánh xạ lớp cho đúng trước khi chạy.
+
+Các biến `VITE_*` xuất hiện trong bundle trình duyệt. Chỉ đặt URL và cấu hình công khai; không đặt bí mật.
+
+## Cấu trúc và chức năng
+
+- `src/config`: cấu hình dịch vụ và domain.
+- `src/data`: REST, truy vấn, schema, phân quyền, tải lớp.
+- `src/map`: tạo bản đồ, nền, popup và renderer.
+- `src/features`: auth, bộ lọc, vùng chọn, bảng, chăm sóc, thống kê, CSV, in.
+- `src/ui/templates`: HTML theo thành phần; `src/styles`: CSS theo khu vực.
+- `tests`: ca hồi quy chạy bằng Node test runner; `docs`: hướng dẫn kỹ thuật.
+
+Đọc [kiến trúc và luồng dữ liệu](docs/ARCHITECTURE.md), [triển khai và quyền truy cập](docs/DEPLOYMENT.md), [kiểm thử](docs/TESTING.md).
+
+## Build và thử bản production
+
+```bash
+npm run build
+npm run preview
+```
+
+Đưa nội dung `dist/` lên IIS. Xem hướng dẫn triển khai trước khi đặt vào thư mục con. Không đưa `node_modules` lên máy chủ web.
+
+## Giới hạn cần kiểm tra tại môi trường thật
+
+- Frontend không thể sửa `499 Token Required` bằng cách tự cấp quyền. Quản trị viên phải cấu hình chia sẻ nguồn đọc và quyền ghi ở Portal/Server.
+- Chưa nghiệm thu vòng đời tài khoản, Editor, attachments và nhật ký trên máy chủ thật trong lần sửa này; cần tài khoản viewer/editor và bộ dữ liệu thử.
+- CSV chốt bộ lọc và tập ID, không cung cấp transaction snapshot của database; nếu dữ liệu bị xóa/thay đổi trong lúc đọc và bản ghi không còn khớp, ứng dụng báo lỗi để xuất lại.
+- Khi số nhóm thống kê hoặc danh mục distinct vượt giới hạn server, ứng dụng thông báo thay vì hiển thị dữ liệu thiếu. Cần mở rộng phân trang thống kê nếu quy mô tăng tới giới hạn này.
+- Các thư viện ArcGIS vẫn có chunk lớn; cảnh báo bundle không phải lỗi build. Cần đo mạng/thiết bị thật trước khi tối ưu tiếp.
+- Basemap phụ thuộc nhà cung cấp. Giữ attribution và kiểm tra điều kiện sử dụng khi triển khai thực tế.
