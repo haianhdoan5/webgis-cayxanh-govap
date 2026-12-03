@@ -74,7 +74,6 @@ export function createServiceLoader(app) {
       app.fields = fields;
       app.label = createDomainLabels(trees.fields);
       app.layers = { trees, care, all, relationship, careFields: careSchema };
-      app.originalRenderer = trees.renderer?.clone();
       app.map.addMany(all, 0);
       if (care) app.map.tables.add(care);
       configurePopup(app, trees, relation);

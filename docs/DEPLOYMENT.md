@@ -1,6 +1,6 @@
 # Triển khai IIS và kiểm tra quyền
 
-Trước khi cấu hình: xem [tài nguyên Portal và chẩn đoán 499](PORTAL_SETUP.md). Sau triển khai: ghi kết quả [TC01–TC20](ACCEPTANCE_WEEK9.md) và bàn giao [hướng dẫn sử dụng](USER_GUIDE.md). URL ứng dụng IIS và quyền quản trị máy chủ chưa được xác nhận trong lần làm việc ngày 03/12/2026.
+Trước khi cấu hình: xem [tài nguyên Portal và chẩn đoán 499](PORTAL_SETUP.md). Sau triển khai: ghi kết quả [TC01–TC20](ACCEPTANCE_WEEK9.md) và bàn giao [hướng dẫn sử dụng](USER_GUIDE.md). Ngày 03/12/2026, người dùng đã chạy được IIS trên máy cá nhân tại `https://localhost:8443/`; đây là thử nghiệm cục bộ với chứng chỉ tự ký, chưa phải triển khai Internet.
 
 ## Phân tách truy cập đọc và ghi
 
@@ -46,3 +46,13 @@ Nếu URL là `https://ten-may/webgis/`, đặt `VITE_BASE_PATH=/webgis/` trong 
 | Lỗi CORS                                 | Cấu hình origin ở Portal/Server; không giải quyết bằng việc tắt bảo vệ trình duyệt |
 
 Tham khảo chính thức: [FeatureLayer effectiveCapabilities](https://developers.arcgis.com/javascript/latest/references/core/layers/FeatureLayer/#effectiveCapabilities), [quyền ArcGIS Enterprise](https://developers.arcgis.com/documentation/security-and-authentication/reference/privileges/enterprise/).
+
+## Cấu hình máy cá nhân đã thực hiện ngày 03/12/2026
+
+- IIS site: `WebGIS_GoVap`; physical path: `D:\ThucTap\Projects\webgis-cayxanh-govap\dist` (trỏ trực tiếp bản build).
+- HTTP: `127.0.0.1:8080`; HTTPS: `127.0.0.1:8443` và `[::1]:8443`, cùng chứng chỉ `WebGIS-Localhost` cho DNS `localhost`.
+- Chứng chỉ tự ký nằm ở LocalMachine/My; bản công khai được nhập vào CurrentUser/Root của tài khoản Windows thử nghiệm. Dùng URL `https://localhost:8443/` để khớp tên chứng chỉ. Không coi đây là chứng chỉ công khai được mọi thiết bị tin cậy.
+- Lúc đầu chỉ có binding IPv4: curl ép `127.0.0.1` trả 200 nhưng truy cập thường chọn `::1` bị reset khi bắt tay TLS. Bổ sung binding HTTPS cho IPv6 loopback đã giải quyết; không thay đổi firewall, tắt kiểm tra chứng chỉ hoặc tạo lại dữ liệu.
+- IIS chỉ phục vụ frontend; dịch vụ GIS, dữ liệu và tài khoản Portal dùng hạ tầng người hướng dẫn cung cấp. Người dùng không tự cài enterprise geodatabase trên máy cá nhân. Báo cáo phải phản ánh đúng phân công đã điều chỉnh ở tuần 3.
+- Khi pull mã mới, chạy lại `npm run build`, sau đó Ctrl+F5 trên URL IIS. Vì IIS trỏ trực tiếp vào `dist`, quá trình build có thể tạm thay thế tệp đang phục vụ; nếu cần bản ổn định để demo, dùng thư mục triển khai riêng và giữ bản rollback.
+- Chưa xác nhận truy cập LAN/Internet, HTTPS trên điện thoại hoặc kiểm thử đầy đủ Console/Network.

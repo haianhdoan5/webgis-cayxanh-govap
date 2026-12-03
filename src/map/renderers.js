@@ -1,83 +1,22 @@
+import { STATUS_COLORS, DOMAIN_FALLBACK } from '../config/domains.js';
+
 export function setDisplayMode(app, mode) {
   const cayXanhLayer = app.layers?.trees;
   if (!cayXanhLayer) return;
-  const originalRenderer = app.originalRenderer;
   const FIELD_MAP = app.fields;
   app.state.displayMode = mode;
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
 
-  if (mode === 'standard') {
+  if (mode === 'standard' || mode === 'canopy') {
     cayXanhLayer.featureReduction = null;
-    if (originalRenderer) cayXanhLayer.renderer = originalRenderer.clone();
-    return;
-  }
-
-  if (mode === 'canopy') {
-    cayXanhLayer.featureReduction = null;
-    cayXanhLayer.renderer = {
-      type: 'unique-value',
-      field: FIELD_MAP.tinhTrang,
-      defaultSymbol: {
-        type: 'simple-marker',
-        color: '#64748b',
-        outline: { color: '#ffffff', width: 1 },
-      },
-      uniqueValueInfos: [
-        {
-          value: 'Tot',
-          label: 'Tốt',
-          symbol: {
-            type: 'simple-marker',
-            color: '#16a34a',
-            outline: { color: '#ffffff', width: 1 },
-          },
-        },
-        {
-          value: 'CanCatTia',
-          label: 'Cần cắt tỉa',
-          symbol: {
-            type: 'simple-marker',
-            color: '#eab308',
-            outline: { color: '#ffffff', width: 1 },
-          },
-        },
-        {
-          value: 'SauBenh',
-          label: 'Sâu bệnh',
-          symbol: {
-            type: 'simple-marker',
-            color: '#f97316',
-            outline: { color: '#ffffff', width: 1 },
-          },
-        },
-        {
-          value: 'NguyHiem',
-          label: 'Nguy hiểm',
-          symbol: {
-            type: 'simple-marker',
-            color: '#dc2626',
-            outline: { color: '#ffffff', width: 1.2 },
-          },
-        },
-      ],
-      visualVariables: [
-        {
-          type: 'size',
-          field: FIELD_MAP.duongKinhTan,
-          minDataValue: 1,
-          maxDataValue: 14,
-          minSize: 7,
-          maxSize: 22,
-        },
-      ],
-    };
+    cayXanhLayer.renderer = createStatusRenderer(FIELD_MAP, mode === 'canopy');
     return;
   }
 
   if (mode === 'cluster') {
-    if (originalRenderer) cayXanhLayer.renderer = originalRenderer.clone();
+    cayXanhLayer.renderer = createStatusRenderer(FIELD_MAP);
     cayXanhLayer.featureReduction = {
       type: 'cluster',
       clusterRadius: '60px',
@@ -127,4 +66,41 @@ export function setDisplayMode(app, mode) {
       minDensity: 0,
     };
   }
+}
+
+// Keep map points, legend and print consistent even if published symbology uses duplicate colors.
+export function createStatusRenderer(fields, canopy = false) {
+  const renderer = {
+    type: 'unique-value',
+    field: fields.tinhTrang,
+    defaultLabel: 'Chưa xác định',
+    defaultSymbol: {
+      type: 'simple-marker',
+      size: 9,
+      color: '#64748b',
+      outline: { color: '#ffffff', width: 1 },
+    },
+    uniqueValueInfos: Object.entries(STATUS_COLORS).map(([value, color]) => ({
+      value,
+      label: DOMAIN_FALLBACK[value],
+      symbol: {
+        type: 'simple-marker',
+        size: 9,
+        color,
+        outline: { color: '#ffffff', width: 1 },
+      },
+    })),
+  };
+  if (canopy)
+    renderer.visualVariables = [
+      {
+        type: 'size',
+        field: fields.duongKinhTan,
+        minDataValue: 1,
+        maxDataValue: 14,
+        minSize: 7,
+        maxSize: 22,
+      },
+    ];
+  return renderer;
 }

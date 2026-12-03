@@ -7,7 +7,7 @@
 | Nhóm dự án                 | [Nhom_QuanLyCayXanh_GoVap](https://hcmgis.esrivn.net/portal/home/group.html?id=2956f4adb47a41069f4e7ba4843b4901) — tập hợp/chia sẻ tài nguyên              |
 | Item do chủ dự án cung cấp | [Trang chi tiết item](https://hcmgis.esrivn.net/portal/home/item.html?id=27304ba3caac4da6966eb750efd95853) — cần xác nhận loại item, chủ sở hữu, URL nguồn |
 | Nguồn trong mã hiện tại    | `https://hcmgis.esrivn.net/server/rest/services/Hosted/CayXanh_GoVap_HaiAnh/FeatureServer`                                                                 |
-| Ứng dụng IIS               | Chưa xác nhận URL; không thay bằng link item/nhóm ở trên                                                                                                   |
+| Ứng dụng IIS               | `https://localhost:8443/` trên máy cá nhân, không phải URL Internet                                                                                        |
 
 Ảnh do chủ dự án cung cấp ngày 03/12 cho thấy tài khoản `haianhdoan` đăng nhập và nhóm dự án xuất hiện ở Nhóm của tôi, hiển thị phạm vi Tổ chức. Ảnh bổ sung xác nhận `haianhdoan` là chủ sở hữu nhóm và item nguồn; đã tạo view và tắt editing trên view. Chưa xác nhận role quản trị Portal hoặc quyền quản trị máy Windows/IIS. Thông tin liên hệ Portal Admin không phải vai trò của tài khoản đang đăng nhập.
 

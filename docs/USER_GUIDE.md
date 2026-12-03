@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng WebGIS cây xanh Gò Vấp
 
-Tài liệu tuần 9, ngày 03/12/2026, mô tả giao diện trong mã nguồn. Các thao tác ghi dữ liệu cần được kiểm thử với tài khoản và dịch vụ thử trước khi nghiệm thu. URL ứng dụng IIS chưa được xác nhận.
+Tài liệu tuần 9, ngày 03/12/2026, mô tả giao diện trong mã nguồn. Các thao tác ghi dữ liệu cần được kiểm thử với tài khoản và dịch vụ thử trước khi nghiệm thu. Bản thử trên máy cá nhân: `https://localhost:8443/`. Địa chỉ localhost chỉ dùng trên chính máy đang chạy IIS, không phải URL công khai để gửi cho người khác.
 
 ## Mở ứng dụng
 

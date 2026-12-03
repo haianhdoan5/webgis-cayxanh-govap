@@ -1,5 +1,9 @@
 # Kiểm thử bản tách module
 
+## Cập nhật sau kiểm thử IIS và ảnh xuất — 03/12/2026
+
+Đã bổ sung [biên bản tiến độ](WEEK9_PROGRESS.md) và cập nhật trạng thái từng ca theo ảnh/log hoặc xác nhận của người dùng. IIS HTTPS cục bộ đã truy cập được sau khi thêm binding IPv6 `::1`. Ảnh xuất cho thấy Nguy hiểm/Cần cắt tỉa cùng màu; đã thống nhất renderer phía frontend dùng bảng màu ứng dụng. Lint, 29 test và build đạt. Cần build lại trên máy người dùng để kiểm tra trực quan bản sửa; không đánh dấu toàn bộ 20 ca đạt chỉ từ các kết quả này.
+
 ## Nguồn Public đã mở — 03/12/2026, khoảng 08:00 (Việt Nam)
 
 Chủ dự án tạo view, tắt editing và chia sẻ Everyone. Nguồn đọc mặc định của ứng dụng và lệnh chẩn đoán đã chuyển sang `CayXanh_GoVap_HaiAnh_Public`; nguồn biên tập vẫn là `CayXanh_GoVap_HaiAnh`. File `.env.local` cũ cần đổi `VITE_READ_SERVICE_URL` và khởi động/build lại.

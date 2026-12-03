@@ -48,6 +48,8 @@ Các biến `VITE_*` xuất hiện trong bundle trình duyệt. Chỉ đặt URL
 
 Tài liệu tuần 9: [hướng dẫn người dân/cán bộ](docs/USER_GUIDE.md), [cấu hình Portal và xử lý 499](docs/PORTAL_SETUP.md), [20 ca nghiệm thu trên môi trường thật](docs/ACCEPTANCE_WEEK9.md).
 
+[Tiến độ triển khai IIS HTTPS và minh chứng tuần 9](docs/WEEK9_PROGRESS.md): bản thử trên máy cá nhân dùng `https://localhost:8443/`. Các chế độ điểm chuẩn/cỡ tán và điểm trong chế độ gom cụm dùng chung màu tình trạng; nguy hiểm đỏ, cần cắt tỉa vàng. Sau khi pull, build lại và Ctrl+F5 trên trang IIS để nhận bản mới.
+
 Kiểm tra nguồn đọc ẩn danh bằng `npm run check:services` (mode production) hoặc `npm run check:services -- development`. Lệnh chỉ đọc metadata/count, không gửi token và không ghi dữ liệu. Nguồn Public đã đạt metadata/count khi đọc ẩn danh ngày 03/12/2026; lớp gốc dành cho biên tập được cấu hình riêng. Nếu còn 499, kiểm tra biến môi trường có đang trỏ tới lớp gốc không.
 
 ## Build và thử bản production
