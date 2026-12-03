@@ -44,6 +44,10 @@ Các biến `VITE_*` xuất hiện trong bundle trình duyệt. Chỉ đặt URL
 
 Đọc [kiến trúc và luồng dữ liệu](docs/ARCHITECTURE.md), [triển khai và quyền truy cập](docs/DEPLOYMENT.md), [kiểm thử](docs/TESTING.md).
 
+Tài liệu tuần 9: [hướng dẫn người dân/cán bộ](docs/USER_GUIDE.md), [cấu hình Portal và xử lý 499](docs/PORTAL_SETUP.md), [20 ca nghiệm thu trên môi trường thật](docs/ACCEPTANCE_WEEK9.md).
+
+Kiểm tra nguồn đọc ẩn danh bằng `npm run check:services` (mode production) hoặc `npm run check:services -- development`. Lệnh chỉ đọc metadata/count, không gửi token và không ghi dữ liệu. Dịch vụ mặc định vẫn trả JSON 499 ở lần kiểm tra ngày 03/12/2026; đọc hướng dẫn Portal để xử lý quyền nguồn.
+
 ## Build và thử bản production
 
 ```bash

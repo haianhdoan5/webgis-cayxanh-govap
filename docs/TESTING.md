@@ -1,5 +1,17 @@
 # Kiểm thử bản tách module
 
+## Cập nhật tuần 9 ngày 03/12/2026
+
+- Lint đạt; 27 test Node đạt (19 ca trước đó, 2 ca nhãn phạm vi đã áp dụng, 6 ca chẩn đoán nguồn công khai).
+- Production build đạt, vẫn có cảnh báo chunk ArcGIS lớn. Chưa đo hiệu năng trình duyệt/thiết bị thật.
+- Đã sửa nhãn phạm vi thống kê/in: đổi dropdown hoặc từ khóa nhưng chưa áp dụng không làm nhãn lệch khỏi truy vấn hiện tại.
+- `npm run check:services`: metadata và count lớp 0 nguồn mặc định đều HTTP 200 nhưng JSON `error.code=499`; `anonymousReadPassed=false`, exit code 1. Đây là kết quả bị chặn quyền, không phải test đạt.
+- Portal item và nhóm do chủ dự án cung cấp trả JSON 403 khi đọc ẩn danh. Chưa xác nhận role, chủ sở hữu item hoặc cấu hình sharing bằng phiên đăng nhập.
+- Chưa ghi dữ liệu, thay đổi quyền Portal/Server hoặc triển khai IIS. Chưa nghiệm thu UI, tài khoản, CRUD, ảnh, nhật ký hay mobile.
+- Dùng [phiếu TC01–TC20](ACCEPTANCE_WEEK9.md) để ghi kết quả thật; đọc [hướng dẫn sử dụng](USER_GUIDE.md) và [cấu hình Portal](PORTAL_SETUP.md).
+
+Script chẩn đoán chỉ gửi GET metadata/count và không nhận mật khẩu/token. Nó kiểm tra nguồn đọc của mode production; thêm `-- development` để dùng mode phát triển. Kết quả Node không chứng minh CORS trong trình duyệt hoặc quyền từ chối ghi của server. Không đưa lệnh phụ thuộc dịch vụ thật vào CI hồi quy.
+
 ## Kiểm thử tự động
 
 ```bash

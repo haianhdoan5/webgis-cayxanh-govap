@@ -1,6 +1,6 @@
 import { $, on, text } from '../utils/dom.js';
 import { activeQuery } from '../data/queries.js';
-import { buildWhere } from '../data/filters.js';
+import { buildWhere, describeAttributeScope } from '../data/filters.js';
 
 export function initFilters(app) {
   const ids = {
@@ -47,6 +47,7 @@ export function initFilters(app) {
     values.keyword = $('searchInput').value;
     values.storm = app.state.storm;
     app.state.where = buildWhere(values, app.fields, speciesLabels);
+    app.state.attributeDescription = describeAttributeScope(values, app.fields, app.label);
     app.layers.trees.definitionExpression = app.state.where;
     app.care.select(null);
     app.table.select(null);
@@ -72,6 +73,7 @@ export function initFilters(app) {
       $(id).value = '';
     });
     app.state.storm = false;
+    app.state.attributeDescription = '';
     $('btnStormFilter').classList.remove('active');
     text('spatialStatus', 'Chưa chọn vùng không gian.');
   }

@@ -1,5 +1,7 @@
 # Triển khai IIS và kiểm tra quyền
 
+Trước khi cấu hình: xem [tài nguyên Portal và chẩn đoán 499](PORTAL_SETUP.md). Sau triển khai: ghi kết quả [TC01–TC20](ACCEPTANCE_WEEK9.md) và bàn giao [hướng dẫn sử dụng](USER_GUIDE.md). URL ứng dụng IIS và quyền quản trị máy chủ chưa được xác nhận trong lần làm việc ngày 03/12/2026.
+
 ## Phân tách truy cập đọc và ghi
 
 1. Giữ nguồn biên tập ở phạm vi nhóm cán bộ được cấp quyền. Không bật editing công khai để xử lý lỗi 499.

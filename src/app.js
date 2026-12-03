@@ -11,7 +11,7 @@ import { initStatistics } from './features/statistics.js';
 import { initExportCsv } from './features/exportCsv.js';
 import { initPrint } from './features/print.js';
 import { initDisplay } from './features/display.js';
-import { $, notify, text } from './utils/dom.js';
+import { notify, text } from './utils/dom.js';
 
 export async function createApplication() {
   const app = {
@@ -20,6 +20,7 @@ export async function createApplication() {
     layers: null,
     state: {
       where: '1=1',
+      attributeDescription: '',
       geometry: null,
       spatialDescription: '',
       storm: false,
@@ -32,12 +33,7 @@ export async function createApplication() {
         notify(error.message || 'Thao tác thất bại. Vui lòng thử lại.', true);
     },
     scope() {
-      const parts = ['filterPhuong', 'filterTuyenDuong', 'filterLoaiCay', 'filterTinhTrang']
-        .filter((id) => $(id).value)
-        .map((id) => $(id).selectedOptions[0].text);
-      if ($('searchInput').value.trim()) parts.push(`Từ khóa: ${$('searchInput').value.trim()}`);
-      if (app.state.storm) parts.push('Nguy hiểm / Cần cắt tỉa');
-      if (app.state.spatialDescription) parts.push(app.state.spatialDescription);
+      const parts = [app.state.attributeDescription, app.state.spatialDescription].filter(Boolean);
       return parts.length ? `Phạm vi: ${parts.join('; ')}` : 'Phạm vi: toàn bộ dữ liệu hiện tại';
     },
     async focusTree(feature, syncTable = true) {

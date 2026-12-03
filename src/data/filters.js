@@ -6,6 +6,16 @@ const normalized = (value) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/gi, 'd')
     .toLowerCase();
+
+export function describeAttributeScope(values, fields, label) {
+  const parts = ['phuong', 'tuyenDuong', 'loaiCay', 'tinhTrang']
+    .filter((key) => values[key] && !(key === 'tinhTrang' && values.storm))
+    .map((key) => label(fields[key], values[key]));
+  if (values.keyword?.trim()) parts.push(`Từ khóa: ${values.keyword.trim()}`);
+  if (values.storm) parts.push('Nguy hiểm / Cần cắt tỉa');
+  return parts.join('; ');
+}
+
 export function buildWhere(values, fields, speciesLabels = []) {
   const clauses = [];
   const keyword = values.keyword?.trim();

@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
+    "check:services": "node scripts/check-services.mjs",
     "lint": "eslint .",
     "format": "prettier --write src tests docs index.html README.md *.config.js"
   },
