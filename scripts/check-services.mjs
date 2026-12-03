@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { loadEnv } from 'vite';
-import { DEFAULT_SERVICE_URL } from '../src/config/defaults.js';
+import { DEFAULT_READ_SERVICE_URL } from '../src/config/defaults.js';
 
 // Only anonymous metadata/count GET requests; never generate tokens or apply edits.
 export async function inspectPublicLayer(serviceUrl, layerId, fetchImpl = fetch) {
@@ -66,7 +66,7 @@ async function main() {
   const mode = process.argv[2] || 'production';
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const report = await inspectPublicLayer(
-    env.VITE_READ_SERVICE_URL || DEFAULT_SERVICE_URL,
+    env.VITE_READ_SERVICE_URL || DEFAULT_READ_SERVICE_URL,
     Number(env.VITE_TREE_LAYER_ID || 0),
   );
   console.log(JSON.stringify({ checkedAt: new Date().toISOString(), mode, ...report }, null, 2));

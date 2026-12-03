@@ -1,6 +1,21 @@
 # Kiểm thử bản tách module
 
-## Cập nhật tuần 9 ngày 03/12/2026
+## Nguồn Public đã mở — 03/12/2026, khoảng 08:00 (Việt Nam)
+
+Chủ dự án tạo view, tắt editing và chia sẻ Everyone. Nguồn đọc mặc định của ứng dụng và lệnh chẩn đoán đã chuyển sang `CayXanh_GoVap_HaiAnh_Public`; nguồn biên tập vẫn là `CayXanh_GoVap_HaiAnh`. File `.env.local` cũ cần đổi `VITE_READ_SERVICE_URL` và khởi động/build lại.
+
+- Item Public đọc ẩn danh được, `access=public`; dịch vụ và các lớp/bảng đều có capability `Query`.
+- ID 0/1/2/3/4 đúng schema. Count lần lượt: 2.004 cây, 177 tuyến đường, 27 mảng xanh, 9 phường, 3.051 nhật ký.
+- Metadata/count chẩn đoán: PASS, exit code 0. Tổng thống kê theo tình trạng bằng count 2.004.
+- Chạy `queryAllFeatures` qua adapter REST đọc dịch vụ thật: đủ 2.004 ID, không trùng. Đây là kiểm tra phần đọc/phân trang dùng cho CSV, chưa thử tải file từ trình duyệt.
+- Chạy `queryStormPriority` trên nguồn thật: 30 cây đúng thứ tự so với xếp hạng toàn bộ tập dữ liệu đã đọc.
+- Query quan hệ và danh sách attachments của một cây trả thành công; chưa xác nhận hiển thị ảnh hoặc ghi nhật ký từ UI.
+- Lớp nguồn vẫn trả 499 khi đọc ẩn danh. Không thử ghi/xóa trên cả hai nguồn.
+- Lint, 27 test tự động và production build đạt; vẫn có cảnh báo chunk ArcGIS lớn.
+
+[Bản ghi kết quả đọc](verification/public-read-2026-12-03.json). Các kết quả API/module không thay thế TC01–TC20 trên trình duyệt, kiểm tra tài khoản ghi, CORS, mobile hoặc IIS. Tuần 9 chưa nghiệm thu đầy đủ.
+
+## Lượt kiểm tra trước khi mở Public — 03/12/2026
 
 - Lint đạt; 27 test Node đạt (19 ca trước đó, 2 ca nhãn phạm vi đã áp dụng, 6 ca chẩn đoán nguồn công khai).
 - Production build đạt, vẫn có cảnh báo chunk ArcGIS lớn. Chưa đo hiệu năng trình duyệt/thiết bị thật.

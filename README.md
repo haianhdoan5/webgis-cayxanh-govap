@@ -16,7 +16,9 @@ Mở địa chỉ Vite in trong terminal, thông thường `http://localhost:517
 
 Muốn đổi dịch vụ, sao chép `.env.example` thành `.env.local`, sửa URL rồi khởi động lại Vite. Không bắt buộc tạo `.env.local` nếu dùng các URL mặc định.
 
-**Dịch vụ mặc định hiện yêu cầu token ở lần kiểm tra ngày 02/12/2026.** Trang vẫn mở và thông báo việc dữ liệu chưa được chia sẻ công khai. Đăng nhập bằng tài khoản Portal có quyền truy cập để thử dữ liệu. Không gửi mật khẩu hoặc token lên GitHub.
+**Nguồn đọc mặc định đã chuyển sang view Public chỉ đọc ngày 03/12/2026.** Kiểm tra không đăng nhập đã đọc được 2.004 cây. Nguồn biên tập vẫn dùng lớp gốc và cần tài khoản Portal có quyền. Không gửi mật khẩu hoặc token lên GitHub.
+
+Nếu đã tạo `.env.local` từ bản cũ, đổi `VITE_READ_SERVICE_URL` thành `https://hcmgis.esrivn.net/server/rest/services/Hosted/CayXanh_GoVap_HaiAnh_Public/FeatureServer`, rồi khởi động lại Vite hoặc build lại. File môi trường cũ sẽ ghi đè URL mặc định trong mã nguồn.
 
 ## Cấu hình nguồn dữ liệu
 
@@ -46,7 +48,7 @@ Các biến `VITE_*` xuất hiện trong bundle trình duyệt. Chỉ đặt URL
 
 Tài liệu tuần 9: [hướng dẫn người dân/cán bộ](docs/USER_GUIDE.md), [cấu hình Portal và xử lý 499](docs/PORTAL_SETUP.md), [20 ca nghiệm thu trên môi trường thật](docs/ACCEPTANCE_WEEK9.md).
 
-Kiểm tra nguồn đọc ẩn danh bằng `npm run check:services` (mode production) hoặc `npm run check:services -- development`. Lệnh chỉ đọc metadata/count, không gửi token và không ghi dữ liệu. Dịch vụ mặc định vẫn trả JSON 499 ở lần kiểm tra ngày 03/12/2026; đọc hướng dẫn Portal để xử lý quyền nguồn.
+Kiểm tra nguồn đọc ẩn danh bằng `npm run check:services` (mode production) hoặc `npm run check:services -- development`. Lệnh chỉ đọc metadata/count, không gửi token và không ghi dữ liệu. Nguồn Public đã đạt metadata/count khi đọc ẩn danh ngày 03/12/2026; lớp gốc dành cho biên tập được cấu hình riêng. Nếu còn 499, kiểm tra biến môi trường có đang trỏ tới lớp gốc không.
 
 ## Build và thử bản production
 

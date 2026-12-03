@@ -9,9 +9,9 @@
 | Nguồn trong mã hiện tại    | `https://hcmgis.esrivn.net/server/rest/services/Hosted/CayXanh_GoVap_HaiAnh/FeatureServer`                                                                 |
 | Ứng dụng IIS               | Chưa xác nhận URL; không thay bằng link item/nhóm ở trên                                                                                                   |
 
-Ảnh do chủ dự án cung cấp ngày 03/12 cho thấy tài khoản `haianhdoan` đăng nhập và nhóm dự án xuất hiện ở Nhóm của tôi, hiển thị phạm vi Tổ chức. Ảnh chưa xác nhận role, quyền trên item hay quyền quản trị máy Windows/IIS. Thông tin liên hệ Portal Admin không phải vai trò của tài khoản đang đăng nhập.
+Ảnh do chủ dự án cung cấp ngày 03/12 cho thấy tài khoản `haianhdoan` đăng nhập và nhóm dự án xuất hiện ở Nhóm của tôi, hiển thị phạm vi Tổ chức. Ảnh bổ sung xác nhận `haianhdoan` là chủ sở hữu nhóm và item nguồn; đã tạo view và tắt editing trên view. Chưa xác nhận role quản trị Portal hoặc quyền quản trị máy Windows/IIS. Thông tin liên hệ Portal Admin không phải vai trò của tài khoản đang đăng nhập.
 
-Đọc item không đăng nhập ngày 03/12 trả lỗi 403; vì vậy chưa thể đối chiếu URL của item với FeatureServer chỉ từ trang công khai. Không suy ra item đã xóa hoặc người dùng thiếu quyền khi họ đang đăng nhập.
+Item nguồn ban đầu trả 403 khi đọc ẩn danh. Sau khi chủ dự án chia sẻ view, item Public `5923528de90a49b9a05855d6925f2d00` trả `access: public` và URL `https://hcmgis.esrivn.net/server/rest/services/Hosted/CayXanh_GoVap_HaiAnh_Public/FeatureServer`. Metadata dịch vụ, 4 lớp và bảng chăm sóc đều có capability `Query`. ID vẫn là 0/1/2/3/4, schema cây và quan hệ tương thích mã nguồn.
 
 ## Xác nhận quyền trước khi cấu hình
 
@@ -25,7 +25,7 @@ Nếu chủ sở hữu/quản trị viên có quyền và dữ liệu được p
 
 Theo tài liệu Esri, quyền thực tế còn phụ thuộc role, nhóm và cấu hình lớp; chủ sở hữu/quản trị viên có ngoại lệ quyền. Vì vậy không dùng tài khoản chủ sở hữu để chứng minh tài khoản viewer không thể ghi.
 
-Chưa thay đổi sharing, nhóm hoặc quyền máy chủ trong lần làm việc này. Nếu không có quyền tạo view/chia sẻ Everyone, người quản trị cần hỗ trợ hoặc xác nhận phạm vi chỉ dùng nội bộ; không báo luồng công khai đã đạt.
+Chủ dự án đã tự tạo view và chia sẻ Everyone theo hướng dẫn. Assistant chỉ đọc kiểm tra dịch vụ và sửa cấu hình frontend; không thay đổi quyền máy chủ hoặc ghi dữ liệu GIS. Kết quả REST đọc thành công không thay cho nghiệm thu giao diện hoặc kiểm thử ghi bị từ chối.
 
 ## Nối nguồn đã cấu hình với ứng dụng
 

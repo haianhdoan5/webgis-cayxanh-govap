@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-03T01:00:23.912Z",
+  "counts": [
+    {
+      "id": 0,
+      "count": 2004
+    },
+    {
+      "id": 1,
+      "count": 177
+    },
+    {
+      "id": 2,
+      "count": 27
+    },
+    {
+      "id": 3,
+      "count": 9
+    },
+    {
+      "id": 4,
+      "count": 3051
+    }
+  ],
+  "capabilities": "Query (all 5 resources)",
+  "schema": "PASS",
+  "careSchema": true,
+  "relationship": {
+    "primaryKey": "macay",
+    "foreignKey": "macay",
+    "relationshipId": 0
+  },
+  "groupedTotal": 2004,
+  "exportedIds": 2004,
+  "duplicateIds": 0,
+  "priorityCount": 30,
+  "priorityOrder": "PASS vs full-data ranking",
+  "relatedQuery": "PASS",
+  "attachmentQuery": "PASS",
+  "note": "Read-only REST/module checks; not browser or editing acceptance",
+  "publicItemId": "5923528de90a49b9a05855d6925f2d00",
+  "publicServiceUrl": "https://hcmgis.esrivn.net/server/rest/services/Hosted/CayXanh_GoVap_HaiAnh_Public/FeatureServer",
+  "sourceAnonymousMetadataError": 499
+}
